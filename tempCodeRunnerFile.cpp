@@ -1,22 +1,20 @@
 #include <iostream>
-#include <vector>
-#include <algorithm>
 using namespace std;
 int main(){
-    int n, m;
-    cin >> n  >> m;
-    vector<int> nums;
-    for(int i = 0; i < n ; i++){
-        int a;
-        cin >> a;
-        if(a < 0) nums.push_back(a);
+    int n;
+    cin >> n;
+    while(n--){
+        int a, d, l, r, k;
+        cin >> a >> d >> l >> r >> k;
+        bool flag = false;
+        while(k--){
+            if(a >= l && a <= r){
+                flag = true;
+                a = r+1;
+            }
+            else a += d;
+        }
+        cout << (flag ? a : a-d) << endl;
     }
-    sort(nums.begin(), nums.end());
-    int s = nums.size();
-    long long sum = 0;
-    for(int i = 0; i < s && i < m; i++){
-        sum += -nums[i];
-    }
-    cout << sum << endl;
     return 0;
-} 
+}
